@@ -1,0 +1,10 @@
+{
+  "name": "cafe-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static one-page website for Haven Street Coffee",
+  "scripts": {
+    "dev": "npx serve .",
+    "build": "echo 'Static site, nothing to build'"
+  }
+}

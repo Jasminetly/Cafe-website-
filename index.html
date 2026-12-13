@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haven Street Coffee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one calm column, big type, a bold green band for the menu, hours as a ruled table. */
+:root{--bg:#f3f5f1;--surface:#e7ece4;--ink:#13261f;--muted:#4f6259;--accent:#e2a100;--band:#16382d;--band-ink:#f3f5f1;--line:#c9d3c8;
+--display:'Fraunces',Georgia,serif;--body:'Figtree',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1a16;--surface:#16251f;--ink:#eef2ec;--muted:#a3b3aa;--accent:#f0b429;--band:#0a2a20;--band-ink:#eef2ec;--line:#2a3d34}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1a16;--surface:#16251f;--ink:#eef2ec;--muted:#a3b3aa;--accent:#f0b429;--band:#0a2a20;--band-ink:#eef2ec;--line:#2a3d34}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body)}
+h1,h2,h3{font-family:var(--display);line-height:1.1;text-wrap:balance;margin:0}
+a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;padding-bottom:16px;flex-wrap:wrap}
+.logo{font-family:var(--display);font-weight:700;font-size:22px;text-decoration:none}
+nav{display:flex;gap:22px;font-weight:500;font-size:15px}
+nav a{text-decoration:none;color:var(--muted)}nav a:hover{color:var(--ink)}
+</style>
+<header><div class="wrap">
+<a class="logo" href="#top">Haven Street Coffee</a>
+<nav aria-label="Main"><a href="#menu">Menu</a><a href="#story">Our story</a><a href="#visit">Hours and location</a></nav>
+</div></header>
+
+<style>
+.hero{padding:72px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(40px,7vw,76px);font-weight:700;letter-spacing:-.02em}
+.hero p{max-width:46ch;color:var(--muted);font-size:19px;margin:20px 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#1a1400}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;margin-bottom:18px}
+.dot{width:10px;height:10px;border-radius:50%;background:#9aa8a0}
+.dot.open{background:#2e9e5b}
+.art{background:var(--surface);border-radius:28px;padding:24px;display:flex;justify-content:center}
+.art svg{width:100%;max-width:300px;height:auto}
+@media (max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero{padding-top:40px}}
+</style>
+<section class="hero" id="top"><div class="wrap">
+<div>
+<div class="badge"><span class="dot" id="dot"></span><span id="status">Checking hours</span></div>
+<h1>Slow mornings, good coffee.</h1>
+<p>A neighbourhood cafe roasting small batches and baking every morning. Come for the flat white, stay for the kaya toast.</p>
+<div class="cta"><a class="btn primary" href="#menu">See the menu</a><a class="btn" href="#visit">Find us</a></div>
+</div>
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 300 300" fill="none">
+<ellipse cx="150" cy="248" rx="112" ry="20" fill="var(--line)"/>
+<path d="M60 110h170v70a70 70 0 0 1-70 70h-30a70 70 0 0 1-70-70z" fill="var(--band)"/>
+<path d="M230 130h14a26 26 0 0 1 0 52h-20" stroke="var(--band)" stroke-width="14" stroke-linecap="round"/>
+<ellipse cx="145" cy="110" rx="85" ry="14" fill="var(--accent)"/>
+<path d="M115 80c-10-14 10-22 0-40M150 80c-10-14 10-22 0-40M185 80c-10-14 10-22 0-40" stroke="var(--muted)" stroke-width="6" stroke-linecap="round"/>
+</svg></div>
+</div></section>
+
+<style>
+.menu{background:var(--band);color:var(--band-ink);padding:64px 0}
+.menu h2{font-size:clamp(32px,5vw,48px)}
+.menu .note{opacity:.75;margin:8px 0 28px;font-size:15px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.tab{font:600 15px var(--body);padding:9px 18px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--band-ink) 40%,transparent);background:none;color:inherit;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#1a1400}
+.items{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+.items li{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:16px 0;border-bottom:1px solid color-mix(in srgb,var(--band-ink) 20%,transparent)}
+.items b{font-family:var(--display);font-size:20px;font-weight:500}
+.items .price{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.items small{grid-column:1/-1;opacity:.75;font-size:15px}
+@media (max-width:700px){.items{grid-template-columns:1fr}}
+</style>
+<section class="menu" id="menu"><div class="wrap">
+<h2>Menu</h2>
+<p class="note">Sample items and prices. Replace with your own.</p>
+<div class="tabs" role="tablist" aria-label="Menu categories">
+<button class="tab" role="tab" id="t-coffee" aria-selected="true" data-k="coffee">Coffee</button>
+<button class="tab" role="tab" id="t-food" aria-selected="false" data-k="food">Breakfast and lunch</button>
+<button class="tab" role="tab" id="t-bake" aria-selected="false" data-k="bake">Bakes</button>
+</div>
+<ul class="items" id="items" role="tabpanel"></ul>
+</div></section>
+
+<style>
+.story{padding:80px 0}
+.story .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:48px}
+.story h2{font-size:clamp(32px,5vw,48px)}
+.story p{margin:0 0 16px;color:var(--muted);max-width:60ch}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.facts div{background:var(--surface);border-radius:16px;padding:16px}
+.facts strong{display:block;font-family:var(--display);font-size:28px}
+.facts span{font-size:14px;color:var(--muted)}
+@media (max-width:760px){.story .wrap{grid-template-columns:1fr;gap:20px}}
+</style>
+<section class="story" id="story"><div class="wrap">
+<h2>Made in small batches</h2>
+<div>
+<p>We started with one grinder and a few stools by the window. Today we still roast weekly, bake before sunrise, and know most of our regulars by their order.</p>
+<p>Beans come from farms we can name, and our milk is delivered fresh every other day. Oat and soy are always on the bar.</p>
+<div class="facts">
+<div><strong>Weekly</strong><span>roasting schedule</span></div>
+<div><strong>6am</strong><span>first bakes out</span></div>
+<div><strong>2018</strong><span>serving the street</span></div>
+</div>
+</div>
+</div></section>
+
+<style>
+.visit{background:var(--surface);padding:72px 0}
+.visit .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.visit h2{font-size:clamp(32px,5vw,48px);margin-bottom:20px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:11px 0;border-bottom:1px solid var(--line);font-weight:500}
+td{text-align:right}
+tr.today th,tr.today td{color:var(--accent);font-weight:700}
+.visit p{margin:0 0 12px}
+.muted{color:var(--muted);font-size:15px}
+@media (max-width:760px){.visit .wrap{grid-template-columns:1fr;gap:32px}}
+</style>
+<section class="visit" id="visit"><div class="wrap">
+<div>
+<h2>Opening hours</h2>
+<table id="hours"><tbody></tbody></table>
+</div>
+<div>
+<h2>Find us</h2>
+<p>12 Haven Street<br>Singapore 000000</p>
+<p>hello@havenstreetcoffee.example<br>+65 0000 0000</p>
+<p class="muted">Placeholder address and contact details. Walk-ins welcome; groups of 6 or more, please message ahead.</p>
+</div>
+</div></section>
+
+<style>
+footer{padding:28px 0;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<footer><div class="wrap"><span>&copy; 2026 Haven Street Coffee</span><span>Sample site with placeholder content</span></div></footer>
+
+<script>
+var MENU={
+coffee:[["Espresso","3.5","Double shot, house blend"],["Flat white","5.5","Silky milk, double ristretto"],["Latte","5.8","Oat, soy or dairy"],["Kopi O","3.2","Traditional, strong and sweet"],["Cold brew","6.0","Steeped 18 hours"],["Matcha latte","6.5","Ceremonial grade"]],
+food:[["Kaya toast set","6.8","Charcoal-grilled bread, soft eggs, kopi"],["Avocado sourdough","12.5","Poached egg, chilli flakes, lime"],["Chicken pesto panini","13.0","Mozzarella, roasted peppers"],["Mushroom toastie","11.5","Three cheeses, thyme butter"],["Granola bowl","10.0","Yoghurt, seasonal fruit, honey"],["Soup of the day","8.5","With a slice of sourdough"]],
+bake:[["Butter croissant","4.5","Baked at 6am"],["Pandan chiffon slice","5.5","Coconut cream"],["Banana bread","4.8","Toasted with butter on request"],["Dark chocolate cookie","3.8","Sea salt"],["Kueh lapis","3.2","Layered, steamed daily"],["Carrot cake","6.2","Cream cheese frosting"]]};
+var list=document.getElementById('items');
+function show(k){
+  list.setAttribute('aria-labelledby','t-'+k);
+  list.innerHTML=MENU[k].map(function(i){return '<li><b>'+i[0]+'</b><span class="price">$'+i[1]+'</span><small>'+i[2]+'</small></li>'}).join('');
+  document.querySelectorAll('.tab').forEach(function(t){t.setAttribute('aria-selected',String(t.dataset.k===k))});
+}
+document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){show(t.dataset.k)})});
+show('coffee');
+
+// Hours: index 0=Sunday. [open,close] in 24h, minutes from midnight.
+var H=[[480,1080],[420,1140],[420,1140],[420,1140],[420,1140],[420,1320],[480,1320]];
+var D=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function t(m){var h=Math.floor(m/60),p=h>=12?'pm':'am';h=h%12||12;return h+':'+String(m%60).padStart(2,'0')+p}
+var now=new Date(),day=now.getDay(),mins=now.getHours()*60+now.getMinutes();
+var rows=[1,2,3,4,5,6,0].map(function(d){return '<tr'+(d===day?' class="today"':'')+'><th scope="row">'+D[d]+'</th><td>'+t(H[d][0])+' to '+t(H[d][1])+'</td></tr>'}).join('');
+document.querySelector('#hours tbody').innerHTML=rows;
+var o=mins>=H[day][0]&&mins<H[day][1];
+document.getElementById('dot').className='dot'+(o?' open':'');
+document.getElementById('status').textContent=o?'Open now, until '+t(H[day][1]):'Closed now, opens '+t(H[day][0])+(mins<H[day][0]?' today':' tomorrow');
+if(!o&&mins>=H[day][1]){var n=H[(day+1)%7][0];document.getElementById('status').textContent='Closed now, opens '+t(n)+' tomorrow'}
+</script>
+</body>
+</html>
